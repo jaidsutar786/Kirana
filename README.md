@@ -205,3 +205,28 @@ npm run build
 The production/default Django database remains PostgreSQL. Before deployment,
 set a unique secret, `DEBUG=False`, HTTPS, allowed hosts, CORS origins, and CSRF
 trusted origins in the environment.
+
+## Deploy backend with Render and Neon
+
+The backend accepts a managed PostgreSQL connection string through
+`DATABASE_URL`. In Render, connect the `jaidsutar786/Kirana` repository and
+select the `main` branch. Set the build command to `bash build.sh` and the start
+command to:
+
+```text
+gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+```
+
+Set these in the Render service's environment settings, not in Git:
+
+- `DATABASE_URL`: the pooled Neon connection string; keep it private.
+- `SECRET_KEY`: a newly generated Django secret.
+- `DEBUG`: `False`.
+- `ALLOWED_HOSTS`: the Render API hostname, without `https://`.
+- `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and `FRONTEND_URL`: set these
+  after the frontend has a live URL.
+
+`build.sh` installs dependencies, collects Django admin static files, and
+applies migrations. Check `/api/health/` after deployment. Free hosting plans
+can sleep or have limited backups; use them for testing, not business-critical
+production data.
