@@ -225,6 +225,10 @@ Set these in the Render service's environment settings, not in Git:
 - `ALLOWED_HOSTS`: the Render API hostname, without `https://`.
 - `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and `FRONTEND_URL`: set these
   after the frontend has a live URL.
+- For a Capacitor Android app, allow the WebView origin `https://localhost` in
+  both CORS and CSRF trusted origins, and set `AUTH_REFRESH_COOKIE_SAMESITE`,
+  `CSRF_COOKIE_SAMESITE`, and `CUSTOMER_PORTAL_REFRESH_COOKIE_SAMESITE` to
+  `None`. Secure cookies remain enabled when `DEBUG=False`.
 
 `build.sh` installs dependencies, collects Django admin static files, and
 applies migrations. Check `/api/health/` after deployment. Free hosting plans
